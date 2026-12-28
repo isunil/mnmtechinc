@@ -33,7 +33,7 @@ const services = [
     <div class="bg-surface border border-border-subtle rounded-md p-9 transition-colors duration-[150ms] hover:border-border-light hover:bg-surface-elevated" role="listitem">
       <!-- Icon -->
       <div class="w-10 h-10 rounded-sm bg-surface-elevated border border-border-subtle flex items-center justify-center text-white mb-5 [&>svg]:w-[20px] [&>svg]:h-[20px]" aria-hidden="true">
-        ${service.icon}
+        <span set:html={service.icon} />
       </div>
 
       <!-- Title -->
