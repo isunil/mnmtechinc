@@ -1,8 +1,73 @@
 ---
 import Root from '../layouts/Root.astro';
 import Hero from '../components/Hero.astro';
+import MetricsBar from '../components/MetricsBar.astro';
+import ServicesGrid from '../components/ServicesGrid.astro';
+import WorkflowTabs from '../components/WorkflowTabs.astro';
+import ProcessSteps from '../components/ProcessSteps.astro';
+import ContactForm from '../components/ContactForm.astro';
 ---
 
 <Root title="MNMTech Inc. — Enterprise AI Engineering & Solutions" description="Enterprise-grade AI solutions and systems">
   <Hero />
+
+  <section id="metrics" aria-label="Key metrics">
+    <MetricsBar />
+  </section>
+
+  <section id="services" aria-label="Services">
+    <div class="container mx-auto px-6 py-[120px] lg:py-[150px]">
+      <div class="text-center mb-14">
+        <p class="badge mb-6 inline-block">What We Build</p>
+        <h2 class="text-[2.5rem] md:text-[3rem] font-bold text-white tracking-tight mb-5 leading-tight">Enterprise AI &amp; Automation Systems</h2>
+        <p class="max-w-[700px] mx-auto text-secondary text-base md:text-lg leading-relaxed">
+          From custom LLM integrations to fully autonomous agents, we design and deliver production-grade systems that run securely in your environment.
+        </p>
+      </div>
+
+      <ServicesGrid />
+    </div>
+  </section>
+
+  <section id="architecture" aria-label="Architecture">
+    <div class="container mx-auto px-6 py-[120px] lg:py-[150px] bg-surface rounded-md mt-[60px] mb-[60px]">
+      <div class="text-center mb-14">
+        <p class="badge mb-6 inline-block">How It Works</p>
+        <h2 class="text-[2.5rem] md:text-[3rem] font-bold text-white tracking-tight mb-5 leading-tight">Flexible Architecture</h2>
+        <p class="max-w-[700px] mx-auto text-secondary text-base md:text-lg leading-relaxed">
+          Choose the interaction model that fits your use case — Retrieval-Augmented Knowledge, Autonomous Workflow Agents, or Predictive Forecasting.
+        </p>
+      </div>
+
+      <WorkflowTabs />
+    </div>
+  </section>
+
+  <section id="process" aria-label="Process">
+    <div class="container mx-auto px-6 py-[120px] lg:py-[150px]">
+      <div class="text-center mb-14">
+        <p class="badge mb-6 inline-block">Delivery Process</p>
+        <h2 class="text-[2.5rem] md:text-[3rem] font-bold text-white tracking-tight mb-5 leading-tight">Phased Delivery Model</h2>
+        <p class="max-w-[700px] mx-auto text-secondary text-base md:text-lg leading-relaxed">
+          A proven, risk-managed approach that delivers a working prototype within weeks — not months.
+        </p>
+      </div>
+
+      <ProcessSteps />
+    </div>
+  </section>
+
+  <section id="contact" aria-label="Contact">
+    <div class="container mx-auto px-6 py-[120px] lg:py-[150px] bg-gradient-to-br from-dark-surface to-black rounded-md mt-[60px] mb-[60px]">
+      <div class="text-center mb-14">
+        <p class="badge mb-6 inline-block">Get Started</p>
+        <h2 class="text-[2.5rem] md:text-[3rem] font-bold text-white tracking-tight mb-5 leading-tight">Ready to Build?</h2>
+        <p class="max-w-[700px] mx-auto text-secondary text-base md:text-lg leading-relaxed">
+          Tell us about your project, timeline, and technical requirements — we'll get back within one business day.
+        </p>
+      </div>
+
+      <ContactForm />
+    </div>
+  </section>
 </Root>
