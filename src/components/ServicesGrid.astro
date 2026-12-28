@@ -30,7 +30,7 @@ const services = [
 
 <div class="grid grid-cols-1 md:grid-cols-2 gap-6" role="list" aria-label="Our services">
   {services.map((service) => (
-    <div class="bg-surface border border-border-subtle rounded-md p-9 transition-colors duration-[150ms] hover:border-border-light hover:bg-surface-elevated" role="listitem">
+    <div class="bg-surface border border-border-subtle rounded-md transition-colors duration-[150ms] hover:border-border-light hover:bg-surface-elevated" style="padding: 36px 32px;" role="listitem">
       <!-- Icon -->
       <div class="w-10 h-10 rounded-sm bg-surface-elevated border border-border-subtle flex items-center justify-center text-white mb-5 [&>svg]:w-[20px] [&>svg]:h-[20px]" aria-hidden="true">
         <span set:html={service.icon} />
@@ -40,7 +40,7 @@ const services = [
       <h3 class="text-xl font-semibold text-white mb-3 tracking-tight">{service.title}</h3>
 
       <!-- Description -->
-      <p class="text-secondary text-sm leading-relaxed mb-5">{service.description}</p>
+      <p class="text-secondary text-[0.925rem] leading-relaxed mb-5">{service.description}</p>
 
       <!-- Bullets -->
       <ul class="border-t border-border-subtle pt-4.5 flex flex-col gap-2.5">

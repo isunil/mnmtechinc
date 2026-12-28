@@ -35,7 +35,7 @@ const statusClasses = {
     <tbody>
       {domains.map((d) => (
         <tr class="border-b border-border-subtle last:border-0">
-          <td class="px-4 py-3.5"><code class="font-mono text-sm text-white bg-surface-elevated border border-border-subtle rounded px-1.5 py-[2px]">{d.domain}</code></td>
+          <td class="px-4 py-3.5"><code class="font-mono text-[0.825rem] text-white bg-surface-elevated border border-border-subtle rounded px-1.5 py-[2px]" style="font-size: 0.825rem;">{d.domain}</code></td>
           <td class="px-4 py-3.5 text-sm text-primary font-medium">{d.purpose}</td>
           <td class="px-4 py-3.5">
             <span class={`inline-flex items-center gap-1.5 text-xs font-medium px-2 py-[2px] rounded-full ${statusClasses[d.statusType]}`}>{d.status}</span>
