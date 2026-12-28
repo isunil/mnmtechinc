@@ -1,0 +1,4 @@
+name: github-pages
+version: 1
+files:
+  - dist/
