@@ -1,0 +1,19 @@
+---
+// Process Timeline — Four-step phased delivery process
+const steps = [
+  { phase: 'PHASE 01', title: 'Discovery & Feasibility', desc: 'We review your existing codebase, data sources, and business bottlenecks to define clear technical metrics and architectural scope.' },
+  { phase: 'PHASE 02', title: 'Working Prototype', desc: 'Within 2 to 3 weeks, we deliver a working proof of concept deployed to an isolated staging environment tested against real client data.' },
+  { phase: 'PHASE 03', title: 'Production Hardening', desc: 'We implement strict guardrails, latency caching, security boundaries, error fallbacks, and telemetry dashboards.' },
+  { phase: 'PHASE 04', title: 'Handoff & Support', desc: 'Complete source code transfer, infrastructure-as-code documentation, and ongoing maintenance or team training.' },
+];
+---
+
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5" role="list" aria-label="Working process">
+  {steps.map((step) => (
+    <div class="bg-surface border border-border-subtle rounded-md p-7" role="listitem">
+      <p class="font-mono text-sm text-blue mb-4.5 font-semibold">{step.phase}</p>
+      <h3 class="text-lg font-semibold text-white mb-2.5 tracking-tight">{step.title}</h3>
+      <p class="text-secondary text-sm leading-relaxed">{step.desc}</p>
+    </div>
+  ))}
+</div>

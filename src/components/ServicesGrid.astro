@@ -1,0 +1,56 @@
+---
+// Services Grid — Four service cards with SVG icons and feature bullets
+const services = [
+  {
+    title: 'Custom AI & LLM Applications',
+    description: 'Build tailored generative AI systems that understand your industry terminology, internal business logic, and proprietary customer documentation.',
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>`,
+    bullets: ['Private Retrieval-Augmented Generation (RAG)', 'Custom fine-tuning on open models (Llama, Mistral)', 'Strict JSON schema enforcement and zero-hallucination guardrails'],
+  },
+  {
+    title: 'Autonomous Workflow Agents',
+    description: 'Connect AI models directly to your internal software tools, SQL databases, and ticketing platforms to safely automate repetitive back-office operations.',
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06-.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>`,
+    bullets: ['Customer support resolution and triage automation', 'ERP and financial record reconciliation', 'Audited human-in-the-loop approval gates'],
+  },
+  {
+    title: 'Data Engineering & Infrastructure',
+    description: 'High-performance vector search clusters, data ingestion pipelines, and inference hosting engineered for maximum throughput and predictable costs.',
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>`,
+    bullets: ['Vector database design (Pinecone, Qdrant, pgvector)', 'Inference server deployment (vLLM, TensorRT-LLM)', 'GPU cost optimization and latency reduction'],
+  },
+  {
+    title: 'Technical AI Advisory & Audits',
+    description: 'Unbiased architectural reviews and strategic guidance. We help executive teams separate genuine AI capability from marketing hype.',
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,
+    bullets: ['Technical feasibility and architectural roadmaps', 'Data privacy, SOC 2, and security audits', 'Internal engineering team enablement and best practices'],
+  },
+];
+---
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6" role="list" aria-label="Our services">
+  {services.map((service) => (
+    <div class="bg-surface border border-border-subtle rounded-md p-9 transition-colors duration-[150ms] hover:border-border-light hover:bg-surface-elevated" role="listitem">
+      <!-- Icon -->
+      <div class="w-10 h-10 rounded-sm bg-surface-elevated border border-border-subtle flex items-center justify-center text-white mb-5 [&>svg]:w-[20px] [&>svg]:h-[20px]" aria-hidden="true">
+        ${service.icon}
+      </div>
+
+      <!-- Title -->
+      <h3 class="text-xl font-semibold text-white mb-3 tracking-tight">{service.title}</h3>
+
+      <!-- Description -->
+      <p class="text-secondary text-sm leading-relaxed mb-5">{service.description}</p>
+
+      <!-- Bullets -->
+      <ul class="border-t border-border-subtle pt-4.5 flex flex-col gap-2.5">
+        {service.bullets.map((bullet) => (
+          <li class="text-secondary text-sm flex items-start gap-2">
+            <span class="text-muted mt-[1px]" aria-hidden="true">&#8212;</span>
+            <span>{bullet}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  ))}
+</div>

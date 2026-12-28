@@ -1,0 +1,14 @@
+{
+  "name": "mnmtech-website",
+  "type": "module",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && cp -r public/* dist/ 2>/dev/null; echo 'Build complete in ./dist/'",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.0.0",
+    "astro": "^4.16.0"
+  }
+}

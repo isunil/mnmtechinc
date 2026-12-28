@@ -1,0 +1,126 @@
+---
+// Root Layout — Single source of truth for nav, footer, OG meta, and structured data
+import '../styles/global.css';
+
+const props = Astro.props || {};
+const { title = 'MNMTech Inc.', description = 'Enterprise AI Engineering & Solutions', meta = '' } = props;
+---
+
+<!DOCTYPE html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://mnmtechinc.com" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon/logo.svg" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content="https://mnmtechinc.com" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "MNMTech Inc.",
+        "url": "https://mnmtechinc.com",
+        "email": "contact@mnmtechinc.com",
+        "description": description,
+        "sameAs": [
+          "https://linkedin.com/company/mnmtech-inc",
+          "https://twitter.com/mnmtech_inc"
+        ]
+      }
+    </script>
+
+    {meta}
+  </head>
+  <body class="bg-page text-primary font-sans antialiased">
+    <!-- Skip Link -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Navigation -->
+    <nav class="site-nav fixed top-0 left-0 right-0 z-50 bg-black/75 backdrop-blur-md border-b border-border-subtle">
+      <div class="container mx-auto flex items-center justify-between h-[64px] px-6">
+        <a href="/" class="flex items-center gap-[10px] font-semibold text-xl text-white tracking-tight">
+          <div class="w-[26px] h-[26px] rounded-sm bg-white text-black flex items-center justify-center font-extrabold text-sm tracking-tighter">M</div>
+          <span>MNM Tech</span>
+        </a>
+
+        <ul id="desktop-nav" class="hidden md:flex items-center gap-7">
+          <li><a href="/#services" class="text-secondary hover:text-white transition-colors duration-[150ms] text-sm font-medium">Services</a></li>
+          <li><a href="/#architecture" class="text-secondary hover:text-white transition-colors duration-[150ms] text-sm font-medium">Architecture</a></li>
+          <li><a href="/#process" class="text-secondary hover:text-white transition-colors duration-[150ms] text-sm font-medium">Process</a></li>
+          <li><a href="/domains/" class="text-secondary hover:text-white transition-colors duration-[150ms] text-sm font-medium">Domains</a></li>
+          <li><a href="/#contact" class="text-secondary hover:text-white transition-colors duration-[150ms] text-sm font-medium">Contact</a></li>
+        </ul>
+
+        <div class="flex items-center gap-3.5">
+          <a href="/#contact" class="btn btn-primary btn-sm hidden sm:inline-flex">Schedule Consultation</a>
+          <button id="mobile-toggle" class="md:hidden text-primary text-[1.25rem] cursor-pointer p-1" aria-label="Toggle menu" aria-expanded="false">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Menu -->
+      <ul id="mobile-menu" class="hidden md:hidden absolute top-[64px] left-0 right-0 bg-surface border-b border-border-subtle p-5 flex-col items-start gap-4">
+        <li><a href="/#services" class="text-secondary hover:text-white text-sm font-medium py-1.5 block">Services</a></li>
+        <li><a href="/#architecture" class="text-secondary hover:text-white text-sm font-medium py-1.5 block">Architecture</a></li>
+        <li><a href="/#process" class="text-secondary hover:text-white text-sm font-medium py-1.5 block">Process</a></li>
+        <li><a href="/domains/" class="text-secondary hover:text-white text-sm font-medium py-1.5 block">Domains</a></li>
+        <li><a href="/#contact" class="text-secondary hover:text-white text-sm font-medium py-1.5 block">Contact</a></li>
+      </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main id="main-content">
+      <slot />
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-border-subtle py-14 bg-page mt-auto">
+      <div class="container mx-auto flex justify-between items-center flex-wrap gap-5">
+        <p class="text-muted text-sm">&copy; 2026 MNMTech Inc. All rights reserved.</p>
+        <nav aria-label="Footer navigation" class="flex gap-6">
+          <a href="/#services" class="text-secondary hover:text-white text-sm transition-colors">Services</a>
+          <a href="/#process" class="text-secondary hover:text-white text-sm transition-colors">Process</a>
+          <a href="/domains/" class="text-secondary hover:text-white text-sm transition-colors">Domains</a>
+          <a href="/#contact" class="text-secondary hover:text-white text-sm transition-colors">Contact</a>
+        </nav>
+      </div>
+    </footer>
+
+    <!-- Mobile Menu Script -->
+    <script>
+      const toggle = document.getElementById('mobile-toggle');
+      const menu = document.getElementById('mobile-menu');
+      if (toggle && menu) {
+        toggle.addEventListener('click', () => {
+          const isOpen = !menu.classList.contains('hidden');
+          menu.classList.toggle('hidden');
+          toggle.setAttribute('aria-expanded', String(!isOpen));
+        });
+        menu.querySelectorAll('a').forEach(link => {
+          link.addEventListener('click', () => {
+            menu.classList.add('hidden');
+            toggle.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,126 @@
+---
+// Interactive Architecture Workflow Tabs
+const workflows = [
+  { key: 'rag', name: 'Knowledge Retrieval (RAG)', steps: [
+    { title: 'Private Document & Data Ingestion', desc: 'Proprietary PDFs, databases, and operational logs are parsed, embedded, and indexed with zero external data exposure.' },
+    { title: 'Hybrid Vector & Keyword Search', desc: 'Combines semantic vector embeddings with dense BM25 indexing for sub-50ms factual retrieval without hallucinations.' },
+    { title: 'Strict Schema Validation & API Output', desc: 'Responses are enforced with deterministic type-safe JSON schemas before triggering downstream business tools.' },
+  ]},
+  { key: 'agent', name: 'Autonomous Workflow Agent', steps: [
+    { title: 'Trigger Event & Intent Classification', desc: 'Webhook or customer inquiry received from Zendesk/Stripe. Classifies intent and determines required internal tools.' },
+    { title: 'Tool Execution & Database Operations', desc: 'Agent executes read/write SQL queries, applies credit adjustments, or updates CRM records via audited API calls.' },
+    { title: 'Cryptographic Audit Trail & Notification', desc: 'Actions are verified against enterprise compliance limits and logged to an immutable audit ledger for human review.' },
+  ]},
+  { key: 'pipeline', name: 'Secure Data Pipeline', steps: [
+    { title: 'Continuous ETL & Data Normalization', desc: 'Streaming events from Kafka or Postgres are cleaned, anonymized (PII scrubbed), and formatted for model consumption.' },
+    { title: 'Dedicated Vector & Feature Store Sync', desc: 'Embeddings are updated in real-time within your private cluster (Qdrant / pgvector) with zero downtime.' },
+    { title: 'High-Throughput Low-Latency Serving', desc: 'Served via vLLM inference instances running inside your AWS or GCP VPC with auto-scaling GPU nodes.' },
+  ]},
+];
+
+const defaultIndex = 0; // RAG is the default active workflow
+---
+
+<div class="max-w-[880px] mx-auto bg-surface border border-border-subtle rounded-md shadow-card overflow-hidden text-left">
+  <!-- Card Top Bar -->
+  <div class="flex items-center justify-between px-4.5 py-3 bg-surface-elevated border-b border-border-subtle">
+    <div class="flex items-center gap-2">
+      <span class="w-2.5 h-2.5 rounded-full bg-[#27272f]"></span>
+      <span class="w-2.5 h-2.5 rounded-full bg-[#27272f]"></span>
+      <span class="w-2.5 h-2.5 rounded-full bg-[#27272f]"></span>
+      <span class="font-mono text-xs text-muted ml-1">workflow-config.json</span>
+    </div>
+    <div class="flex items-center gap-1.5 text-xs font-semibold text-emerald">&#9679; Production Ready</div>
+  </div>
+
+  <!-- Content Grid -->
+  <div class="grid grid-cols-[280px_1fr] min-h-[280px]">
+    <!-- Sidebar -->
+    <div class="border-r border-border-subtle p-5 flex flex-col gap-3">
+      <p class="text-xs uppercase text-muted font-semibold tracking-wide mb-1">Active Workflows</p>
+      {workflows.map((wf, idx) => (
+        <button
+          class={`workflow-tab w-full flex items-center justify-between p-2.5 rounded-sm text-sm cursor-pointer transition-colors ${idx === defaultIndex ? 'bg-[#18181c] border-border-light text-white font-medium' : 'bg-surface-elevated border-border-subtle text-secondary hover:bg-surface-hover'}`}
+          data-key={wf.key}
+          aria-pressed={`${idx === 0}`}
+        >
+          <span>{wf.name}</span>
+          <span class={`text-xs ${idx === defaultIndex ? 'text-muted' : ''}`}>{String(idx + 1)}</span>
+        </button>
+      ))}
+    </div>
+
+    <!-- Main Steps -->
+    <div class="p-6 flex flex-col justify-between">
+      <div id="workflow-steps" class="space-y-[18px]">
+        {workflows[defaultIndex].steps.map((step, i) => (
+          <div class="flex items-start gap-3.5">
+            <div class={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-semibold flex-shrink-0 mt-[2px] ${i === 0 ? 'bg-[#18181c] border-border-light text-white' : 'bg-surface-elevated border-border-subtle text-muted'}`}>{i + 1}</div>
+            <div>
+              <h4 class="text-sm font-semibold text-white mb-[2px]" data-title>{step.title}</h4>
+              <p class="text-secondary text-[0.825rem] leading-relaxed" data-desc>{step.desc}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <!-- Footer Meta -->
+      <div class="border-t border-border-subtle pt-3 flex justify-between text-[0.78rem] font-mono text-muted">
+        <span>Latency: ~42ms</span>
+        <span>Deployment: Private VPC / On-Prem</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const workflowData = {
+    rag: ['Knowledge Retrieval (RAG)', 'Hybrid Vector & Keyword Search', 'Strict Schema Validation & API Output'],
+    agent: ['Trigger Event & Intent Classification', 'Tool Execution & Database Operations', 'Cryptographic Audit Trail & Notification'],
+    pipeline: ['Continuous ETL & Data Normalization', 'Dedicated Vector & Feature Store Sync', 'High-Throughput Low-Latency Serving'],
+  };
+
+  const workflowDescs = {
+    rag: [
+      'Proprietary PDFs, databases, and operational logs are parsed, embedded, and indexed with zero external data exposure.',
+      'Combines semantic vector embeddings with dense BM25 indexing for sub-50ms factual retrieval without hallucinations.',
+      'Responses are enforced with deterministic type-safe JSON schemas before triggering downstream business tools.',
+    ],
+    agent: [
+      'Webhook or customer inquiry received from Zendesk/Stripe. Classifies intent and determines required internal tools.',
+      'Agent executes read/write SQL queries, applies credit adjustments, or updates CRM records via audited API calls.',
+      'Actions are verified against enterprise compliance limits and logged to an immutable audit ledger for human review.',
+    ],
+    pipeline: [
+      'Streaming events from Kafka or Postgres are cleaned, anonymized (PII scrubbed), and formatted for model consumption.',
+      'Embeddings are updated in real-time within your private cluster (Qdrant / pgvector) with zero downtime.',
+      'Served via vLLM inference instances running inside your AWS or GCP VPC with auto-scaling GPU nodes.',
+    ],
+  };
+
+  document.querySelectorAll('.workflow-tab').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const key = btn.getAttribute('data-key');
+
+      // Update active state
+      document.querySelectorAll('.workflow-tab').forEach((b) => {
+        b.classList.remove('bg-[#18181c]', 'border-border-light', 'text-white', 'font-medium');
+        b.classList.add('bg-surface-elevated', 'border-border-subtle', 'text-secondary', 'hover:bg-surface-hover');
+      });
+      btn.classList.remove('bg-surface-elevated', 'border-border-subtle', 'text-secondary', 'hover:bg-surface-hover');
+      btn.classList.add('bg-[#18181c]', 'border-border-light', 'text-white', 'font-medium');
+
+      // Update step content
+      const data = workflowData[key];
+      const descs = workflowDescs[key];
+      if (!data) return;
+
+      document.querySelectorAll('[data-title]').forEach((el, i) => {
+        el.textContent = data[i] || '';
+      });
+      document.querySelectorAll('[data-desc]').forEach((el, i) => {
+        el.textContent = descs[i] || '';
+      });
+    });
+  });
+</script>

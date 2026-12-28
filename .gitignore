@@ -1,0 +1,15 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Astro internal
+.astro/
+
+# Environment files
+.env*.local
+
+# OS files
+.DS_Store
+Thumbs.db

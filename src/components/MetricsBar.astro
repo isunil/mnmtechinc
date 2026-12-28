@@ -1,0 +1,18 @@
+---
+// Metrics Bar — Key business metrics displayed as a horizontal grid
+const metrics = [
+  { value: '100%', label: 'Private deployment inside your own AWS, GCP, or on-premise VPC.' },
+  { value: '3-6 Wks', label: 'Typical timeline from architecture review to working production deployment.' },
+  { value: 'Zero', label: 'Vendor lock-in. Full ownership of code, model weights, and data pipelines.' },
+  { value: 'Senior', label: 'Direct partnership with experienced AI, data, and systems engineers.' },
+];
+---
+
+<div class="grid grid-cols-2 md:grid-cols-4 gap-5 py-[60px] border-b border-border-subtle" role="list" aria-label="Key metrics">
+  {metrics.map((metric) => (
+    <div class="py-2.5" role="listitem">
+      <p class="text-3xl font-bold text-white tracking-tight mb-1">{metric.value}</p>
+      <p class="text-muted text-sm leading-snug">{metric.label}</p>
+    </div>
+  ))}
+</div>
