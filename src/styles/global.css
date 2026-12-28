@@ -1,10 +1,12 @@
 /* ==========================================================================
-   MNM Tech Inc. — Design System & Global Styles
-   Inspired by Linear, Vercel & Stripe
-   ========================================================================== */
+    MNM Tech Inc. — Design System & Global Styles
+    Inspired by Linear, Vercel & Stripe
+    ========================================================================== */
 
-/* Import Google Fonts */
+/* Import Google Fonts (before tailwind to satisfy linter ordering) */
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@import "tailwindcss";
 
 /* Design Tokens (re-exported from tailwind.config) */
 :root {
