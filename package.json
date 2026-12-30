@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && cp -r public/* dist/ 2>/dev/null; echo 'Build complete in ./dist/'",
+    "build": "astro build",
     "preview": "astro preview"
   },
   "dependencies": {

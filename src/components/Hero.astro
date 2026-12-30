@@ -1,8 +1,9 @@
 ---
 // Hero Section — Main landing area with headline, CTA, and ambient glow
+import WorkflowTabs from './WorkflowTabs.astro';
 ---
 
-<section class="section pt-[170px] pb-[90px] text-center relative" aria-label="Hero">
+<section class="section pt-[130px] pb-[60px] md:pt-[170px] md:pb-[90px] text-center relative" aria-label="Hero">
   <!-- Ambient Glow -->
   <div class="absolute top-[60px] left-1/2 -translate-x-1/2 w-[600px] h-[280px] bg-blue/5 blur-[60px] pointer-events-none z-0"></div>
 
@@ -21,7 +22,7 @@
 
     <!-- Subtitle -->
     <p class="text-[clamp(1.05rem,1.8vw,1.2rem)] text-secondary leading-relaxed max-w-[680px] mx-auto mb-9 font-normal">
-      MNMTech designs, builds, and deploys enterprise-grade AI solutions — from internal workflow agents and private RAG systems to custom models and secure cloud infrastructure.
+      MNM Tech Inc. designs, builds, and deploys enterprise-grade AI solutions — from internal workflow agents and private retrieval systems (RAG) to custom models and secure cloud infrastructure.
     </p>
 
     <!-- CTA Buttons -->
@@ -29,5 +30,10 @@
       <a href="/#contact" class="btn btn-primary btn-lg">Schedule a Consultation</a>
       <a href="/#services" class="btn btn-secondary btn-lg">Explore Services</a>
     </div>
+  </div>
+
+  <!-- Architecture Workflow Preview -->
+  <div class="px-6">
+    <WorkflowTabs />
   </div>
 </section>
