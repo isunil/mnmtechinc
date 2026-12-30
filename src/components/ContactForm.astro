@@ -1,6 +1,6 @@
 ---
-// Secure Contact Form — Formspree integration ready with mailto fallback
-const formAction = '/api/contact';
+// Secure Contact Form — Formspree integration with mailto fallback
+const formAction = 'https://formspree.io/f/your-form-id';
 ---
 
 <div class="grid grid-cols-1 lg:grid-cols-[1fr_1.2fr] gap-12">
@@ -104,6 +104,10 @@ const formAction = '/api/contact';
     return div.innerHTML;
   }
 
+  function isPlaceholder(action) {
+    return !action || action.includes('your-form-id');
+  }
+
   const form = document.getElementById('contact-form');
   const successBox = document.getElementById('form-success');
 
@@ -117,6 +121,11 @@ const formAction = '/api/contact';
       btn.textContent = 'Sending...';
 
       try {
+        if (isPlaceholder(form.action)) {
+          // Formspree placeholder — skip POST, go straight to mailto fallback
+          throw new Error('Formspree placeholder');
+        }
+
         const data = new FormData(form);
         const response = await fetch(form.action, {
           method: 'POST',
@@ -134,8 +143,12 @@ const formAction = '/api/contact';
         }
       } catch {
         // Fallback to mailto
-        btn.textContent = 'Opening Email Client...';
         const name = form.name.value;
+        const escapedName = escapeHtml(name);
+
+        successBox.classList.remove('hidden');
+        successBox.innerHTML = `<strong>Thank you, ${escapedName}!</strong><br>Your inquiry has been prepared. Opening your email client to send it to us.`;
+
         const email = form.email.value;
         const company = form.company.value;
         const domainsVal = form.domains.value || 'N/A';
@@ -143,9 +156,9 @@ const formAction = '/api/contact';
         const timeline = form.timeline.value || 'not specified';
         const message = form.message.value;
 
-        const subject = encodeURIComponent(`Consultation Request from ${name}`);
+        const subject = encodeURIComponent(`Consultation Request from ${escapedName}`);
         const body = [
-          `Name: ${name}`,
+          `Name: ${escapedName}`,
           `Email: ${email}`,
           `Company: ${company}`,
           `Domains: ${domainsVal}`,

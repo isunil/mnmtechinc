@@ -4,11 +4,25 @@ import '../styles/global.css';
 
 const props = Astro.props || {};
 const { title = 'MNMTech Inc.', description = 'Enterprise AI Engineering & Solutions', meta = '' } = props;
+
+const orgSchema = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "MNM Tech Inc.",
+  url: "https://mnmtechinc.com",
+  email: "contact@mnmtechinc.com",
+  description,
+  sameAs: [
+    "https://linkedin.com/company/mnmtech-inc",
+    "https://twitter.com/mnmtech_inc",
+  ],
+};
 ---
 
 <!DOCTYPE html>
 <html lang="en" class="dark">
   <head>
+    <title>{title}</title>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
@@ -31,20 +45,7 @@ const { title = 'MNMTech Inc.', description = 'Enterprise AI Engineering & Solut
     <meta name="twitter:description" content={description} />
 
     <!-- Structured Data -->
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Organization",
-        "name": "MNMTech Inc.",
-        "url": "https://mnmtechinc.com",
-        "email": "contact@mnmtechinc.com",
-        "description": description,
-        "sameAs": [
-          "https://linkedin.com/company/mnmtech-inc",
-          "https://twitter.com/mnmtech_inc"
-        ]
-      }
-    </script>
+    <script type="application/ld+json" set:html={JSON.stringify(orgSchema)} />
 
     {meta}
   </head>
@@ -57,14 +58,14 @@ const { title = 'MNMTech Inc.', description = 'Enterprise AI Engineering & Solut
       <div class="container mx-auto flex items-center justify-between h-[64px] px-6" style="max-width: 1140px;">
         <a href="/" class="flex items-center gap-[10px] font-semibold text-xl text-white tracking-tight">
           <div class="w-[26px] h-[26px] rounded-sm bg-white text-black flex items-center justify-center font-extrabold text-sm tracking-tighter">M</div>
-          <span>MNM Tech</span>
+          <span>MNM Tech <span class="text-muted font-normal">Inc.</span></span>
         </a>
 
         <ul id="desktop-nav" class="hidden md:flex items-center gap-7">
           <li><a href="/#services" class="text-secondary hover:text-white transition-colors duration-[150ms] text-sm font-medium">Services</a></li>
           <li><a href="/#architecture" class="text-secondary hover:text-white transition-colors duration-[150ms] text-sm font-medium">Architecture</a></li>
-          <li><a href="/#process" class="text-secondary hover:text-white transition-colors duration-[150ms] text-sm font-medium">Process</a></li>
-          <li><a href="/domains/" class="text-secondary hover:text-white transition-colors duration-[150ms] text-sm font-medium">Domains</a></li>
+          <li><a href="/#process" class="text-secondary hover:text-white transition-colors duration-[150ms] text-sm font-medium">How We Work</a></li>
+          <li><a href="/#domains" class="text-secondary hover:text-white transition-colors duration-[150ms] text-sm font-medium">Domains &amp; Network</a></li>
           <li><a href="/#contact" class="text-secondary hover:text-white transition-colors duration-[150ms] text-sm font-medium">Contact</a></li>
         </ul>
 
@@ -80,8 +81,8 @@ const { title = 'MNMTech Inc.', description = 'Enterprise AI Engineering & Solut
       <ul id="mobile-menu" class="hidden md:hidden absolute top-[64px] left-0 right-0 bg-surface border-b border-border-subtle p-5 flex-col items-start gap-4">
         <li><a href="/#services" class="text-secondary hover:text-white text-sm font-medium py-1.5 block">Services</a></li>
         <li><a href="/#architecture" class="text-secondary hover:text-white text-sm font-medium py-1.5 block">Architecture</a></li>
-        <li><a href="/#process" class="text-secondary hover:text-white text-sm font-medium py-1.5 block">Process</a></li>
-        <li><a href="/domains/" class="text-secondary hover:text-white text-sm font-medium py-1.5 block">Domains</a></li>
+        <li><a href="/#process" class="text-secondary hover:text-white text-sm font-medium py-1.5 block">How We Work</a></li>
+        <li><a href="/#domains" class="text-secondary hover:text-white text-sm font-medium py-1.5 block">Domains &amp; Network</a></li>
         <li><a href="/#contact" class="text-secondary hover:text-white text-sm font-medium py-1.5 block">Contact</a></li>
       </ul>
     </nav>
@@ -92,13 +93,13 @@ const { title = 'MNMTech Inc.', description = 'Enterprise AI Engineering & Solut
     </main>
 
     <!-- Footer -->
-    <footer class="border-t border-border-subtle py-14 bg-page mt-auto">
+    <footer class="border-t border-border-subtle pt-[60px] pb-[36px] bg-page mt-auto">
       <div class="container mx-auto flex justify-between items-center flex-wrap gap-5" style="max-width: 1140px;">
-        <p class="text-muted text-sm">&copy; 2026 MNMTech Inc. All rights reserved.</p>
+        <p class="text-muted text-sm">&copy; 2026 MNM Tech Inc. All rights reserved.</p>
         <nav aria-label="Footer navigation" class="flex gap-6">
           <a href="/#services" class="text-secondary hover:text-white text-sm transition-colors">Services</a>
-          <a href="/#process" class="text-secondary hover:text-white text-sm transition-colors">Process</a>
-          <a href="/domains/" class="text-secondary hover:text-white text-sm transition-colors">Domains</a>
+          <a href="/#process" class="text-secondary hover:text-white text-sm transition-colors">How We Work</a>
+          <a href="/domains/" class="text-secondary hover:text-white text-sm transition-colors">DNS Setup</a>
           <a href="/#contact" class="text-secondary hover:text-white text-sm transition-colors">Contact</a>
         </nav>
       </div>
@@ -111,12 +112,19 @@ const { title = 'MNMTech Inc.', description = 'Enterprise AI Engineering & Solut
       if (toggle && menu) {
         toggle.addEventListener('click', () => {
           const isOpen = !menu.classList.contains('hidden');
-          menu.classList.toggle('hidden');
+          if (isOpen) {
+            menu.classList.add('hidden');
+            menu.classList.remove('flex');
+          } else {
+            menu.classList.remove('hidden');
+            menu.classList.add('flex');
+          }
           toggle.setAttribute('aria-expanded', String(!isOpen));
         });
         menu.querySelectorAll('a').forEach(link => {
           link.addEventListener('click', () => {
             menu.classList.add('hidden');
+            menu.classList.remove('flex');
             toggle.setAttribute('aria-expanded', 'false');
           });
         });

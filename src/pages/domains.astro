@@ -1,11 +1,147 @@
 ---
 import Root from '../layouts/Root.astro';
+import DomainTable from '../components/DomainTable.astro';
 ---
 
-<Root title="Domain Architecture & DNS Routing Guide | MNMTech Inc." description="Technical DNS routing and multi-domain configuration guide for MNMTech">
-  <div class="container mx-auto pt-40 pb-20 px-6 max-w-[860px]">
-    <h1 class="text-4xl font-bold text-white mb-4">Multi-Domain Architecture</h1>
-    <p class="text-secondary text-lg mb-8">A practical guide for configuring multiple corporate domains.</p>
-    <a href="/" class="btn btn-primary">&larr; Return to Home</a>
+<Root title="DNS Setup & Multi-Domain Routing Guide | MNM Tech Inc." description="Practical DNS, A records, CNAMEs, 301 redirects, and SSL/TLS configuration for multi-domain setups on Cloudflare, Route 53, and Vercel.">
+  <div class="container mx-auto pt-[130px] pb-[90px] md:pt-[170px] md:pb-[120px] px-6 max-w-[860px]">
+    <!-- Header -->
+    <h1 class="text-4xl font-bold text-white mb-4 tracking-tight">Multi-Domain Architecture &amp; DNS Routing Guide</h1>
+    <p class="text-secondary text-lg mb-8">Practical configuration steps for managing multiple corporate domains across Cloudflare, Route 53, and Vercel.</p>
+
+    <!-- Domain Table -->
+    <DomainTable />
+
+    <!-- A Record Section -->
+    <div class="mt-12">
+      <h2 class="text-2xl font-bold text-white mb-4 tracking-tight">A Records — Pointing to Your Hosting</h2>
+      <p class="text-secondary leading-relaxed mb-4">Every active domain needs an <strong class="text-white">A Record</strong> pointing to your primary hosting IP or CNAME target. For MNM Tech Inc., the primary corporate site (<code class="font-mono text-sm bg-surface-elevated border border-border-subtle rounded px-1.5 py-[2px]">mnmtechinc.com</code>) should resolve directly to the Vercel or Cloudflare Pages deployment.</p>
+
+      <div class="bg-surface-elevated border border-border-subtle rounded-md p-6 mt-4">
+        <h3 class="text-sm font-semibold text-white mb-3">Cloudflare DNS Settings</h3>
+        <ul class="text-secondary text-sm space-y-2">
+          <li><strong class="text-white">Type:</strong> A</li>
+          <li><strong class="text-white">Name:</strong> @ (applies to root domain)</li>
+          <li><strong class="text-white">Content:</strong> &lt;your-Cloudflare-Pages-IP&gt;</li>
+          <li><strong class="text-white">Proxy status:</strong> Proxied (orange cloud ON) for SSL + CDN</li>
+        </ul>
+      </div>
+
+      <div class="bg-surface-elevated border border-border-subtle rounded-md p-6 mt-4">
+        <h3 class="text-sm font-semibold text-white mb-3">AWS Route 53 Settings</h3>
+        <ul class="text-secondary text-sm space-y-2">
+          <li><strong class="text-white">Record type:</strong> A — Alias to CloudFront or Elastic IP</li>
+          <li><strong class="text-white">Route traffic to:</strong> Your hosting endpoint</li>
+          <li><strong class="text-white">Evaluate target:</strong> Yes — Route health checks</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- CNAME Section -->
+    <div class="mt-12">
+      <h2 class="text-2xl font-bold text-white mb-4 tracking-tight">CNAME Records — Docs &amp; Subdomains</h2>
+      <p class="text-secondary leading-relaxed mb-4">Use <strong class="text-white">CNAME records</strong> for subdomains and documentation portals. The <code class="font-mono text-sm bg-surface-elevated border border-border-subtle rounded px-1.5 py-[2px]">mnmtech.io</code> extension should CNAME to your docs hosting provider (e.g., Vercel, Netlify, or ReadTheDocs).</p>
+
+      <div class="bg-surface-elevated border border-border-subtle rounded-md p-6 mt-4">
+        <h3 class="text-sm font-semibold text-white mb-3">Example CNAME — mnmtech.io</h3>
+        <ul class="text-secondary text-sm space-y-2">
+          <li><strong class="text-white">Type:</strong> CNAME</li>
+          <li><strong class="text-white">Name:</strong> @ or docs (depending on provider)</li>
+          <li><strong class="text-white">Content:</strong> &lt;your-docs-hosting-target&gt;.vercel-dns.com</li>
+          <li><strong class="text-white">TTL:</strong> Automatic (recommended) or 3600s</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 301 Redirects Section -->
+    <div class="mt-12">
+      <h2 class="text-2xl font-bold text-white mb-4 tracking-tight">301 Permanent Redirects — Consolidating Authority</h2>
+      <p class="text-secondary leading-relaxed mb-4">All secondary domain extensions (.ai, .io, .inc) should 301-redirect to your primary domain. This consolidates SEO authority and prevents duplicate content penalties across search engines.</p>
+
+      <div class="bg-surface-elevated border border-border-subtle rounded-md p-6 mt-4">
+        <h3 class="text-sm font-semibold text-white mb-3">Cloudflare Pages Redirects</h3>
+        <pre class="text-secondary text-sm overflow-x-auto"><code>{`{\n  "redirect": "mnmtechinc.com"\n}`}</code></pre>
+        <p class="text-muted text-xs mt-2">Create a <code class="font-mono text-xs">_redirects</code> file or configure in Cloudflare Pages dashboard.</p>
+      </div>
+
+      <div class="bg-surface-elevated border border-border-subtle rounded-md p-6 mt-4">
+        <h3 class="text-sm font-semibold text-white mb-3">AWS Route 53 — Redirect to S3/CloudFront</h3>
+        <ul class="text-secondary text-sm space-y-2">
+          <li><strong class="text-white">Option A:</strong> Create an S3 bucket with static hosting, enable "Redirect all requests"</li>
+          <li><strong class="text-white">Option B:</strong> Use CloudFront with a Lambda@Edge function for 301 redirects</li>
+          <li><strong class="text-white">Option C:</strong> Use Route 53 Alias A record pointing to a CloudFront distribution with redirect behavior</li>
+        </ul>
+      </div>
+
+      <div class="bg-surface-elevated border border-border-subtle rounded-md p-6 mt-4">
+        <h3 class="text-sm font-semibold text-white mb-3">Vercel — project.json Redirects</h3>
+        <pre class="text-secondary text-sm overflow-x-auto"><code>{`{\n  "redirects": [\n    {\n      "source": "/(.*)",\n      "destination": "https://mnmtechinc.com/$1",\n      "permanent": true\n    }\n  ]\n}`}</code></pre>
+        <p class="text-muted text-xs mt-2">Add this to your Vercel project configuration or use the dashboard UI under Settings &gt; Redirects.</p>
+      </div>
+    </div>
+
+    <!-- SSL/TLS Section -->
+    <div class="mt-12">
+      <h2 class="text-2xl font-bold text-white mb-4 tracking-tight">SSL / TLS Configuration — Securing Every Domain</h2>
+      <p class="text-secondary leading-relaxed mb-4">Every domain serving traffic must have a valid SSL/TLS certificate. Ensure all domains use <strong class="text-white">Universal SSL</strong> (Cloudflare) or AWS ACM certificates.</p>
+
+      <div class="bg-surface-elevated border border-border-subtle rounded-md p-6 mt-4">
+        <h3 class="text-sm font-semibold text-white mb-3">Cloudflare SSL/TLS Best Practices</h3>
+        <ul class="text-secondary text-sm space-y-2">
+          <li><strong class="text-white">Encryption mode:</strong> Full (Strict) — ensures origin has a valid cert</li>
+          <li><strong class="text-white">Minimum TLS Version:</strong> 1.2</li>
+          <li><strong class="text-white">HSTS:</strong> Enabled with preload</li>
+          <li><strong class="text-white">TLS 1.3:</strong> Prefer cipher suites with forward secrecy</li>
+        </ul>
+      </div>
+
+      <div class="bg-surface-elevated border border-border-subtle rounded-md p-6 mt-4">
+        <h3 class="text-sm font-semibold text-white mb-3">AWS ACM — Certificate Management</h3>
+        <ul class="text-secondary text-sm space-y-2">
+          <li><strong class="text-white">Request a public certificate</strong> in the us-east-1 region (required for CloudFront)</li>
+          <li><strong class="text-white">Validation:</strong> DNS validation is recommended (no email approval needed)</li>
+          <li><strong class="text-white">Wildcard certificates:</strong> Use <code class="font-mono text-xs">*.mnmtech.ai</code> notation for subdomain coverage</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Summary -->
+    <div class="mt-12 mb-8">
+      <h2 class="text-2xl font-bold text-white mb-4 tracking-tight">Quick Reference — Domain Routing Summary</h2>
+      <table class="w-full border-collapse">
+        <thead>
+          <tr class="border-b border-border-subtle">
+            <th class="text-left text-xs uppercase tracking-wide text-muted font-semibold pb-3">Domain</th>
+            <th class="text-left text-xs uppercase tracking-wide text-muted font-semibold pb-3">Primary Record</th>
+            <th class="text-left text-xs uppercase tracking-wide text-muted font-semibold pb-3">SSL</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="border-b border-border-subtle">
+            <td class="pb-3 font-mono text-sm text-white">mnmtechinc.com</td>
+            <td class="pb-3 text-sm text-secondary">A Record → Vercel / Cloudflare Pages</td>
+            <td class="pb-3 text-sm text-secondary">Universal SSL (Cloudflare)</td>
+          </tr>
+          <tr class="border-b border-border-subtle">
+            <td class="pb-3 font-mono text-sm text-white">mnmtech.ai</td>
+            <td class="pb-3 text-sm text-secondary">301 Redirect → mnmtechinc.com</td>
+            <td class="pb-3 text-sm text-secondary">Universal SSL (Cloudflare)</td>
+          </tr>
+          <tr class="border-b border-border-subtle">
+            <td class="pb-3 font-mono text-sm text-white">mnmtech.io</td>
+            <td class="pb-3 text-sm text-secondary">CNAME → Docs Portal / 301 to primary</td>
+            <td class="pb-3 text-sm text-secondary">Universal SSL (Cloudflare)</td>
+          </tr>
+          <tr>
+            <td class="pb-3 font-mono text-sm text-white">mnmtech.inc</td>
+            <td class="pb-3 text-sm text-secondary">301 Redirect → mnmtechinc.com</td>
+            <td class="pb-3 text-sm text-secondary">Universal SSL (Cloudflare)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Back to Home -->
+    <a href="/" class="btn btn-secondary inline-flex items-center gap-2">&larr; Return to Home</a>
   </div>
 </Root>

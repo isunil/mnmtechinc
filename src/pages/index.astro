@@ -3,25 +3,26 @@ import Root from '../layouts/Root.astro';
 import Hero from '../components/Hero.astro';
 import MetricsBar from '../components/MetricsBar.astro';
 import ServicesGrid from '../components/ServicesGrid.astro';
-import WorkflowTabs from '../components/WorkflowTabs.astro';
 import ProcessSteps from '../components/ProcessSteps.astro';
+import DomainTable from '../components/DomainTable.astro';
 import ContactForm from '../components/ContactForm.astro';
 ---
 
-<Root title="MNMTech Inc. — Enterprise AI Engineering & Solutions" description="Enterprise-grade AI solutions and systems">
+<Root title="MNM Tech Inc. — Enterprise AI Engineering & Solutions" description="Enterprise-grade AI solutions and systems">
   <Hero />
 
   <section id="metrics" aria-label="Key metrics">
-    <MetricsBar />
+    <div class="container mx-auto px-6" style="max-width: 1140px;">
+      <MetricsBar />
+    </div>
   </section>
 
   <section id="services" aria-label="Services">
-    <div class="container mx-auto px-6 py-[120px] lg:py-[150px]" style="max-width: 1140px;">
-      <div class="mb-[56px] text-center">
-        <p class="badge mb-6 inline-block">What We Build</p>
-        <h2 class="text-[clamp(1.8rem,3.5vw,2.5rem)] font-bold text-white tracking-tight mb-[14px] leading-tight">Enterprise AI &amp; Automation Systems</h2>
-        <p class="mx-auto text-secondary leading-relaxed" style="font-size: clamp(1.05rem, 1.8vw, 1.2rem); max-width: 600px;">
-          From custom LLM integrations to fully autonomous agents, we design and deliver production-grade systems that run securely in your environment.
+    <div class="container mx-auto px-6 py-[60px] md:py-[100px]" style="max-width: 1140px;">
+      <div class="mb-[56px]">
+        <h2 class="text-[clamp(1.8rem,3.5vw,2.5rem)] font-bold text-white tracking-tight mb-[14px] leading-tight">What We Do</h2>
+        <p class="text-secondary leading-relaxed" style="font-size: clamp(1.05rem, 1.8vw, 1.2rem); max-width: 600px;">
+          We provide focused engineering services to build, optimize, and scale artificial intelligence systems for your business.
         </p>
       </div>
 
@@ -29,27 +30,12 @@ import ContactForm from '../components/ContactForm.astro';
     </div>
   </section>
 
-  <section id="architecture" aria-label="Architecture">
-    <div class="container mx-auto px-6 py-[120px] lg:py-[150px] bg-surface rounded-md mt-[60px] mb-[60px]" style="max-width: 1140px;">
-      <div class="text-center mb-[56px]">
-        <p class="badge mb-6 inline-block">How It Works</p>
-        <h2 class="text-[clamp(1.8rem,3.5vw,2.5rem)] font-bold text-white tracking-tight mb-[14px] leading-tight">Flexible Architecture</h2>
-        <p class="mx-auto text-secondary leading-relaxed" style="font-size: clamp(1.05rem, 1.8vw, 1.2rem); max-width: 600px;">
-          Choose the interaction model that fits your use case — Retrieval-Augmented Knowledge, Autonomous Workflow Agents, or Predictive Forecasting.
-        </p>
-      </div>
-
-      <WorkflowTabs />
-    </div>
-  </section>
-
-  <section id="process" aria-label="Process">
-    <div class="container mx-auto px-6 py-[120px] lg:py-[150px]" style="max-width: 1140px;">
-      <div class="text-center mb-[56px]">
-        <p class="badge mb-6 inline-block">Delivery Process</p>
-        <h2 class="text-[clamp(1.8rem,3.5vw,2.5rem)] font-bold text-white tracking-tight mb-[14px] leading-tight">Phased Delivery Model</h2>
-        <p class="mx-auto text-secondary leading-relaxed" style="font-size: clamp(1.05rem, 1.8vw, 1.2rem); max-width: 600px;">
-          A proven, risk-managed approach that delivers a working prototype within weeks — not months.
+  <section id="process" aria-label="Process" class="border-b border-border-subtle">
+    <div class="container mx-auto px-6 py-[60px] md:py-[100px]" style="max-width: 1140px;">
+      <div class="mb-[56px]">
+        <h2 class="text-[clamp(1.8rem,3.5vw,2.5rem)] font-bold text-white tracking-tight mb-[14px] leading-tight">How We Work</h2>
+        <p class="text-secondary leading-relaxed" style="font-size: clamp(1.05rem, 1.8vw, 1.2rem); max-width: 600px;">
+          A transparent, iterative engineering process designed to deliver tangible value rapidly.
         </p>
       </div>
 
@@ -57,16 +43,21 @@ import ContactForm from '../components/ContactForm.astro';
     </div>
   </section>
 
-  <section id="contact" aria-label="Contact">
-    <div class="container mx-auto px-6 py-[120px] lg:py-[150px] bg-gradient-to-br from-dark-surface to-black rounded-md mt-[60px] mb-[60px]" style="max-width: 1140px;">
-      <div class="text-center mb-[56px]">
-        <p class="badge mb-6 inline-block">Get Started</p>
-        <h2 class="text-[clamp(1.8rem,3.5vw,2.5rem)] font-bold text-white tracking-tight mb-[14px] leading-tight">Ready to Build?</h2>
-        <p class="mx-auto text-secondary leading-relaxed" style="font-size: clamp(1.05rem, 1.8vw, 1.2rem); max-width: 600px;">
-          Tell us about your project, timeline, and technical requirements — we'll get back within one business day.
+  <section id="domains" aria-label="Domains">
+    <div class="container mx-auto px-6 py-[60px] md:py-[100px]" style="max-width: 1140px;">
+      <div class="mb-[56px]">
+        <h2 class="text-[clamp(1.8rem,3.5vw,2.5rem)] font-bold text-white tracking-tight mb-[14px] leading-tight">Corporate Network &amp; Domain Architecture</h2>
+        <p class="text-secondary leading-relaxed" style="font-size: clamp(1.05rem, 1.8vw, 1.2rem); max-width: 600px;">
+          If your company owns multiple domain extensions, here is how MNM Tech Inc. organizes, routes, and protects them without search engine penalties or brand confusion.
         </p>
       </div>
 
+      <DomainTable />
+    </div>
+  </section>
+
+  <section id="contact" aria-label="Contact">
+    <div class="container mx-auto px-6 py-[60px] md:py-[100px]" style="max-width: 1140px;">
       <ContactForm />
     </div>
   </section>

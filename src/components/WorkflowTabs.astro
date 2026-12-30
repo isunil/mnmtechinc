@@ -21,31 +21,31 @@ const workflows = [
 const defaultIndex = 0; // RAG is the default active workflow
 ---
 
-<div class="max-w-[880px] mx-auto bg-surface border border-border-subtle rounded-md shadow-card overflow-hidden text-left">
+<div id="architecture" class="max-w-[880px] mx-auto bg-surface border border-border-subtle rounded-md shadow-card overflow-hidden text-left" aria-label="Interactive preview of MNM Tech Inc. AI architecture workflows">
   <!-- Card Top Bar -->
   <div class="flex items-center justify-between px-4.5 py-3 bg-surface-elevated border-b border-border-subtle">
     <div class="flex items-center gap-2">
       <span class="w-2.5 h-2.5 rounded-full bg-[#27272f]"></span>
       <span class="w-2.5 h-2.5 rounded-full bg-[#27272f]"></span>
       <span class="w-2.5 h-2.5 rounded-full bg-[#27272f]"></span>
-      <span class="font-mono text-xs text-muted ml-1">workflow-config.json</span>
+      <span class="font-mono text-xs text-muted ml-1">mnm-system-architecture.config</span>
     </div>
     <div class="flex items-center gap-1.5 text-xs font-semibold text-emerald">&#9679; Production Ready</div>
   </div>
 
   <!-- Content Grid -->
-  <div class="grid grid-cols-[280px_1fr] min-h-[280px]">
+  <div class="grid grid-cols-1 md:grid-cols-[280px_1fr] min-h-[280px]">
     <!-- Sidebar -->
-    <div class="border-r border-border-subtle p-5 flex flex-col gap-3">
+    <div class="border-b md:border-b-0 md:border-r border-border-subtle p-5 flex flex-col gap-3">
       <p class="text-xs uppercase text-muted font-semibold tracking-wide mb-1">Active Workflows</p>
       {workflows.map((wf, idx) => (
         <button
-          class={`workflow-tab w-full flex items-center justify-between p-2.5 rounded-sm text-sm cursor-pointer transition-colors ${idx === defaultIndex ? 'bg-[#18181c] border-border-light text-white font-medium' : 'bg-surface-elevated border-border-subtle text-secondary hover:bg-surface-hover'}`}
+          class={`workflow-tab w-full flex items-center justify-between p-2.5 rounded-sm text-sm cursor-pointer transition-colors border border-border-subtle ${idx === defaultIndex ? 'bg-[#18181c] border-border-light text-white font-medium' : 'bg-surface-elevated text-secondary hover:bg-surface-hover'}`}
           data-key={wf.key}
           aria-pressed={`${idx === 0}`}
         >
           <span>{wf.name}</span>
-          <span class={`text-xs ${idx === defaultIndex ? 'text-muted' : ''}`}>{String(idx + 1)}</span>
+          <span class={`text-xs ${idx === defaultIndex ? 'text-muted' : 'text-muted'}`}>{String(idx + 1).padStart(2, '0')}</span>
         </button>
       ))}
     </div>
@@ -55,7 +55,7 @@ const defaultIndex = 0; // RAG is the default active workflow
       <div id="workflow-steps" class="space-y-[18px]">
         {workflows[defaultIndex].steps.map((step, i) => (
           <div class="flex items-start gap-3.5">
-            <div class={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-semibold flex-shrink-0 mt-[2px] ${i === 0 ? 'bg-[#18181c] border-border-light text-white' : 'bg-surface-elevated border-border-subtle text-muted'}`}>{i + 1}</div>
+            <div class={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-semibold flex-shrink-0 mt-[2px] border border-border-subtle bg-surface-elevated text-muted`}>{i + 1}</div>
             <div>
               <h4 class="text-[0.9rem] font-semibold text-white mb-[2px]" data-title>{step.title}</h4>
               <p class="text-secondary text-[0.825rem] leading-relaxed" data-desc>{step.desc}</p>
@@ -75,7 +75,7 @@ const defaultIndex = 0; // RAG is the default active workflow
 
 <script>
   const workflowData = {
-    rag: ['Knowledge Retrieval (RAG)', 'Hybrid Vector & Keyword Search', 'Strict Schema Validation & API Output'],
+    rag: ['Private Document & Data Ingestion', 'Hybrid Vector & Keyword Search', 'Strict Schema Validation & API Output'],
     agent: ['Trigger Event & Intent Classification', 'Tool Execution & Database Operations', 'Cryptographic Audit Trail & Notification'],
     pipeline: ['Continuous ETL & Data Normalization', 'Dedicated Vector & Feature Store Sync', 'High-Throughput Low-Latency Serving'],
   };
@@ -105,10 +105,12 @@ const defaultIndex = 0; // RAG is the default active workflow
       // Update active state
       document.querySelectorAll('.workflow-tab').forEach((b) => {
         b.classList.remove('bg-[#18181c]', 'border-border-light', 'text-white', 'font-medium');
-        b.classList.add('bg-surface-elevated', 'border-border-subtle', 'text-secondary', 'hover:bg-surface-hover');
+        b.classList.add('bg-surface-elevated', 'text-secondary', 'hover:bg-surface-hover', 'border', 'border-border-subtle');
+        b.setAttribute('aria-pressed', 'false');
       });
-      btn.classList.remove('bg-surface-elevated', 'border-border-subtle', 'text-secondary', 'hover:bg-surface-hover');
+      btn.classList.remove('bg-surface-elevated', 'text-secondary', 'hover:bg-surface-hover', 'border-border-subtle');
       btn.classList.add('bg-[#18181c]', 'border-border-light', 'text-white', 'font-medium');
+      btn.setAttribute('aria-pressed', 'true');
 
       // Update step content
       const data = workflowData[key];
